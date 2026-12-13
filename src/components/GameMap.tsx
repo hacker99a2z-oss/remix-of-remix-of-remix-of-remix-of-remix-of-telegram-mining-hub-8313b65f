@@ -49,7 +49,9 @@ export function GameMap() {
   const followRef = useRef<((x: number, y: number, heading?: number) => void) | null>(null);
   const cameraRef = useRef<HTMLDivElement>(null);
   const runtime = useRef(createMiningRuntime());
-  const carRef = useRef(createCar());
+  // The current baked track has different boundaries from the old driving mask.
+  // Display the selected car on its left straight without enabling that old simulation.
+  const carRef = useRef({ ...createCar(), x: 704, y: 735 });
   const [driving, setDriving] = useState(false);
   const [tab, setTab] = useState<"refer" | "home" | "task" | "withdraw">("home");
   // Refer and Task are full-screen pages: the map, the profile plank and the joystick
@@ -168,6 +170,7 @@ export function GameMap() {
           width={MAP_ART.width}
           height={MAP_ART.height}
         />
+        <F1Car parked input={idleInput} active={drivingRef} follow={followRef} carRef={carRef} />
         <MapWidthRuler width={WORLD_WIDTH} y={WORLD_HEIGHT / 2} />
         <MachineFan on={miningOn} />
         <MachineController on={miningOn} runtime={runtime} />

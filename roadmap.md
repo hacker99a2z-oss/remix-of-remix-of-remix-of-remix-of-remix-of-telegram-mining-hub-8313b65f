@@ -64,3 +64,7 @@
 - [x] Make the road boy match the reference precisely by using the original character cutout without grass or the teleport ring.
 - [x] Make the reference boy a true 3D character with the supplied look, natural Walk/Idle animation and front, back, left and right turning.
 - [x] Rebuild the playable reference boy's 3D head above the neck to match the supplied hair, eyes, nose and face precisely.
+
+- [x] Convert the owner's selected purple number-32 F1 model and place it on the current race track without enabling the outdated driving boundaries.
+- [x] Verify the imported F1 appearance in the running map and preserve existing car simulation tests (15 pass).
+- [x] Use the supplied Blender file alone: preserve its geometry with temporary purple finishes; the owner has no separate texture files, so original decals are unavailable.
