@@ -1,0 +1,8 @@
+[
+ {"capability":"code","source":"github","outcome":"copied as-is","status":"verified","next_action":null},
+ {"capability":"assets (102 images/models)","source":"source project CDN","outcome":"re-uploaded to this project","status":"verified","next_action":null},
+ {"capability":"schema (profiles, player_balances, add_mined)","source":"generated types; no SQL in repo","outcome":"recreated in Lovable Cloud","status":"applied, sign-in flow not exercised","next_action":"owner signs in once to confirm saving"},
+ {"capability":"records and users","source":"source project database","outcome":"not in repository","status":"pending","next_action":"owner exports saved balances from the old project if they matter"},
+ {"capability":"auth (Google, Lovable)","source":"lovable broker","outcome":"providers enabled","status":"unverified","next_action":"owner signs in"},
+ {"capability":"tests","source":"repo","outcome":"115 pass, 2 fail in spots.test.ts (unchanged copied code)","status":"left as in source","next_action":null}
+]
