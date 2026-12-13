@@ -12,6 +12,7 @@ import { TelegramProfile } from "./TelegramProfile";
 import { PlayerAccount } from "./PlayerAccount";
 import type { MoveInput } from "@/game/sim/player";
 import type { SpotId } from "@/game/sim/spots";
+import { EntryGlow } from "./EntryGlow";
 import { F1Car } from "@/components/F1Car";
 import { DriveView3D } from "@/components/DriveView3D";
 import { createCar } from "@/game/sim/car";
@@ -170,6 +171,7 @@ export function GameMap() {
           width={MAP_ART.width}
           height={MAP_ART.height}
         />
+        <EntryGlow />
         <F1Car parked input={idleInput} active={drivingRef} follow={followRef} carRef={carRef} />
         <MapWidthRuler width={WORLD_WIDTH} y={WORLD_HEIGHT / 2} />
         <MachineFan on={miningOn} />

@@ -494,3 +494,15 @@
 .water-slot { position: absolute; width: 16px; margin-left: -8px; border-radius: 8px; border: 1px solid oklch(.2 .02 250); background: linear-gradient(oklch(.38 .09 150), oklch(.24 .05 150)); box-shadow: inset 0 1px 3px oklch(0 0 0 / .6); }
 .water-knob { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--machine-knob); box-shadow: 0 2px 3px oklch(0 0 0 / .5), inset 0 1px 1px oklch(1 0 0 / .5); transition: transform .3s ease-out; }
 @media (prefers-reduced-motion: reduce) { .water-pipes-current, .water-pipes-bubbles { animation: none; } }
+
+/* Owner-marked Entry circle: light rises from a fixed native-map ground point. */
+:root, .dark { --entry-green: oklch(.8 .23 145); --entry-light: oklch(.94 .14 145); }
+.entry-glow { overflow: visible; }
+.entry-glow-ring { fill: none; stroke: var(--entry-green); stroke-width: 2.5; filter: drop-shadow(0 0 4px var(--entry-green)); }
+.entry-glow-column { animation: entry-glow-breathe 2.6s ease-in-out infinite alternate; }
+.entry-glow-rise { fill: none; stroke: var(--entry-light); stroke-width: 1.7; animation: entry-glow-rise 2.55s linear infinite; }
+.entry-glow-spark { fill: var(--entry-light); animation: entry-glow-spark 2.4s ease-out infinite; }
+@keyframes entry-glow-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .65; } 100% { transform: translateY(-62px); opacity: 0; } }
+@keyframes entry-glow-spark { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .85; } 100% { transform: translateY(-58px); opacity: 0; } }
+@keyframes entry-glow-breathe { from { opacity: .55; } to { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .entry-glow-rise, .entry-glow-spark { animation: none; opacity: 0; } .entry-glow-column { animation: none; opacity: .7; } }

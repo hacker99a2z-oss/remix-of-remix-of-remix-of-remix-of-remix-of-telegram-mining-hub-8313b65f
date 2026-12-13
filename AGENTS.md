@@ -60,3 +60,5 @@ use the editor.
 - GameMap parks the imported Formula on the current map’s left straight; parked rendering never steps the outdated driving mask. Why: an appearance replacement must not re-enable driving against obsolete boundaries.
 
 - Load the Telegram Mini App script in the root component effect after hydration, not in the document head during SSR. Why: its viewport CSS mutations otherwise cause an HTML hydration mismatch.
+
+- EntryGlow renders the owner-marked entrance effect in native map coordinates inside map-world, with CSS-only rising light and reduced-motion fallback. Why: panning cannot detach the ground ring and decorative animation never changes gameplay.
